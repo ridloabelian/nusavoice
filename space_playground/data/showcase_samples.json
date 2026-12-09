@@ -1,0 +1,615 @@
+[
+  {
+    "id": "nv_tcfg_0000",
+    "split": "test_clean_financial_gov",
+    "domain": "financial_gov",
+    "issuer": "PT Mahakam Perdana Energi",
+    "item": "iuran jaminan kecelakaan kerja",
+    "speaker_id": 18,
+    "acoustic_profile": "clean",
+    "audio_filename": "nv_tcfg_0000.wav",
+    "ground_truth": "Tagihan SKRD wilayah Makassar atas nama PT Mahakam Perdana Energi untuk iuran jaminan kecelakaan kerja senilai Rp15.510.000 wajib dilunasi dengan NPWP aktif sebelum 11 November 2026.",
+    "target_entities": [
+      "SKRD",
+      "Rp15.510.000",
+      "NPWP"
+    ],
+    "base_transcript": "Tadihan SKR Demilayah Makasar Atas Nama P. Temahakam Perdana Energi Untuk Yuran Jaminan Kecelakaan Kerja Senilai 15.510.000 Rupiah Wajib Dilunasi Dengan Antual Paktis Sebelum 11 Mawam Ber-2026",
+    "base_scores": {
+      "norm_wer": 0.4815,
+      "norm_cer": 0.1667,
+      "formatted_wer": 0.9231,
+      "entity_itn_recall": 0.0,
+      "matched_entities": [],
+      "missed_entities": [
+        "SKRD",
+        "Rp15.510.000",
+        "NPWP"
+      ]
+    },
+    "nusavoice_transcript": "Tagihan SKRD wilayah Makasar atas nama PT Mahagama Perdena Energi untuk iuran jaminan kecelakaan kerja senilai Rp15.510.000 wajib dilunasi dengan NPWP aktif sebelum 11 November 2026.",
+    "nusavoice_scores": {
+      "norm_wer": 0.1111,
+      "norm_cer": 0.0222,
+      "formatted_wer": 0.1154,
+      "entity_itn_recall": 1.0,
+      "matched_entities": [
+        "SKRD",
+        "Rp15.510.000",
+        "NPWP"
+      ],
+      "missed_entities": []
+    },
+    "onnx_transcript": "Tagihan SKRD wilayah Makasar atas nama PT Mahagam Perdena Energi untuk iuran jaminan kecelakaan kerja senilai Rp15.510.000 wajib dilunasi dengan NPWP aktif sebelum 11 November 2026.",
+    "onnx_scores": {
+      "norm_wer": 0.1111,
+      "norm_cer": 0.0167,
+      "formatted_wer": 0.1154,
+      "entity_itn_recall": 1.0
+    }
+  },
+  {
+    "id": "nv_tcfg_0030",
+    "split": "test_clean_financial_gov",
+    "domain": "financial_gov",
+    "issuer": "Kantor Pelayanan Pajak Bogor",
+    "item": "jasa penilaian jaminan kredit",
+    "speaker_id": 17,
+    "acoustic_profile": "clean",
+    "audio_filename": "nv_tcfg_0030.wav",
+    "ground_truth": "Pembayaran PPN tarif 12% dari Kantor Pelayanan Pajak Bogor untuk jasa penilaian jaminan kredit sebesar Rp21.450.000 telah diterima via QRIS pada 21 Oktober 2026.",
+    "target_entities": [
+      "PPN",
+      "12%",
+      "Rp21.450.000",
+      "QRIS"
+    ],
+    "base_transcript": "Pembayaran perperentaris 12% dari kantor pelayanan pajak bokur untuk jasa penilaian jaminan kredit sebesar Rp21.450.000 telah diterima iaturis pada 21 Oktober 2020 anggang.",
+    "base_scores": {
+      "norm_wer": 0.28,
+      "norm_cer": 0.1329,
+      "formatted_wer": 0.4167,
+      "entity_itn_recall": 0.5,
+      "matched_entities": [
+        "12%",
+        "Rp21.450.000"
+      ],
+      "missed_entities": [
+        "PPN",
+        "QRIS"
+      ]
+    },
+    "nusavoice_transcript": "Pembayaran PPN tarif 12% dari kantor pelayanan pajak pokok untuk jasa penilai yang jaminan kredit sebesar Rp21.450.000 telah diterima via QRIS pada 21 Oktober 2026.",
+    "nusavoice_scores": {
+      "norm_wer": 0.12,
+      "norm_cer": 0.038,
+      "formatted_wer": 0.25,
+      "entity_itn_recall": 1.0,
+      "matched_entities": [
+        "PPN",
+        "12%",
+        "Rp21.450.000",
+        "QRIS"
+      ],
+      "missed_entities": []
+    },
+    "onnx_transcript": "Pembayaran PPN tarif 12% dari kantor pelayanan pajak bogor untuk jasa penilaian jaminan kredit sebesar Rp21.450.000 telah diterima via QRIS pada 21 Oktober 2026.",
+    "onnx_scores": {
+      "norm_wer": 0.0,
+      "norm_cer": 0.0,
+      "formatted_wer": 0.1667,
+      "entity_itn_recall": 1.0
+    }
+  },
+  {
+    "id": "nv_tcfg_0060",
+    "split": "test_clean_financial_gov",
+    "domain": "financial_gov",
+    "issuer": "PT Mahakam Perdana Energi",
+    "item": "pelaporan surat pemberitahuan masa",
+    "speaker_id": 18,
+    "acoustic_profile": "clean",
+    "audio_filename": "nv_tcfg_0060.wav",
+    "ground_truth": "Kwitansi resmi PT Mahakam Perdana Energi di Banyuwangi mencatat pokok pelaporan surat pemberitahuan masa Rp12.070.000, potongan PPh 23 Rp70.000, dan pelunasan via BI-FAST.",
+    "target_entities": [
+      "Rp12.070.000",
+      "PPh 23",
+      "Rp70.000",
+      "BI-FAST"
+    ],
+    "base_transcript": "Mitran si resmi Petemahakkan Perdana Energi di Banyuwangi mencatat pokok pelaporan surat pemberitahuan masa 12 juta 70 ribu rupiah potongan pepah 23, 70 ribu rupiah dan pelunasan dia bini.",
+    "base_scores": {
+      "norm_wer": 0.6154,
+      "norm_cer": 0.2814,
+      "formatted_wer": 0.6957,
+      "entity_itn_recall": 0.0,
+      "matched_entities": [],
+      "missed_entities": [
+        "Rp12.070.000",
+        "PPh 23",
+        "Rp70.000",
+        "BI-FAST"
+      ]
+    },
+    "nusavoice_transcript": "Kwitansi resmi PT Mahagakem Perdana Energi di Banyu Wangi mencatat pokok laporan surat pemeri tahunan masa Rp12.070.000, potongan PPh 23 Rp70.000, dan pelunasan via BI-FAST.",
+    "nusavoice_scores": {
+      "norm_wer": 0.2308,
+      "norm_cer": 0.0539,
+      "formatted_wer": 0.2609,
+      "entity_itn_recall": 0.75,
+      "matched_entities": [
+        "Rp12.070.000",
+        "Rp70.000",
+        "BI-FAST"
+      ],
+      "missed_entities": [
+        "PPh 23"
+      ]
+    },
+    "onnx_transcript": "Kwitansi resmi PT Mahagakem Perdana Energi di Banyu Wangi mencatat pokok laporan surat pemeri tahunan masa Rp12.070.000, potongan PPh 23 Rp70.000, dan pelunasan via BI-FAST.",
+    "onnx_scores": {
+      "norm_wer": 0.2308,
+      "norm_cer": 0.0539,
+      "formatted_wer": 0.2609,
+      "entity_itn_recall": 0.75
+    }
+  },
+  {
+    "id": "nv_tcfg_0090",
+    "split": "test_clean_financial_gov",
+    "domain": "financial_gov",
+    "issuer": "Kantor Pelayanan Pajak Bogor",
+    "item": "konsultasi restrukturisasi utang usaha",
+    "speaker_id": 18,
+    "acoustic_profile": "clean",
+    "audio_filename": "nv_tcfg_0090.wav",
+    "ground_truth": "Kwitansi resmi Kantor Pelayanan Pajak Bogor di Denpasar mencatat pokok konsultasi restrukturisasi utang usaha Rp19.740.000, potongan PPh 23 Rp60.000, dan pelunasan via BI-FAST.",
+    "target_entities": [
+      "Rp19.740.000",
+      "PPh 23",
+      "Rp60.000",
+      "BI-FAST"
+    ],
+    "base_transcript": "PAS.",
+    "base_scores": {
+      "norm_wer": 1.0,
+      "norm_cer": 0.9826,
+      "formatted_wer": 1.0,
+      "entity_itn_recall": 0.0,
+      "matched_entities": [],
+      "missed_entities": [
+        "Rp19.740.000",
+        "PPh 23",
+        "Rp60.000",
+        "BI-FAST"
+      ]
+    },
+    "nusavoice_transcript": "Kwitansi resmi kantor pelayaran pajak bogor di Leng pasar mencatat pokok konsultasi reklusturisasi utang usaha Rp19.740.000, potongan PPh 23 Rp60.000, dan pelunasan via BI-FAST.",
+    "nusavoice_scores": {
+      "norm_wer": 0.1538,
+      "norm_cer": 0.0465,
+      "formatted_wer": 0.3043,
+      "entity_itn_recall": 0.75,
+      "matched_entities": [
+        "Rp19.740.000",
+        "Rp60.000",
+        "BI-FAST"
+      ],
+      "missed_entities": [
+        "PPh 23"
+      ]
+    },
+    "onnx_transcript": "Kwitansi resmi kantor pelayaran pajak bogor di Leng pasar mencatat pokok konsultasi reklusturisasi utang usaha Rp19.740.000, potongan PPh 23 Rp60.000, dan pelunasan via BI-FAST.",
+    "onnx_scores": {
+      "norm_wer": 0.1538,
+      "norm_cer": 0.0465,
+      "formatted_wer": 0.3043,
+      "entity_itn_recall": 0.75
+    }
+  },
+  {
+    "id": "nv_tcjt_0000",
+    "split": "test_codeswitch_jaksel_tech",
+    "domain": "codeswitch_jaksel_tech",
+    "issuer": "PT Vektor Komputasi Cerdas",
+    "item": "container registry cleanup",
+    "speaker_id": 17,
+    "acoustic_profile": "room_ambient",
+    "audio_filename": "nv_tcjt_0000.wav",
+    "ground_truth": "Sprint planning tim Kuningan di PT Vektor Komputasi Cerdas menyetujui container registry cleanup senilai Rp1.760.000 dan potongan PPh 21 2,5% pada 11 November 2026.",
+    "target_entities": [
+      "Rp1.760.000",
+      "PPh 21",
+      "2,5%"
+    ],
+    "base_transcript": "Tengkuningan di petik ektor komputasi cerdas menyetujui, senilai 1 juta, 760 ribu rupiah dan potongan peribahan 21,5% pada 11 Meng ber2021.",
+    "base_scores": {
+      "norm_wer": 0.6154,
+      "norm_cer": 0.4534,
+      "formatted_wer": 0.8333,
+      "entity_itn_recall": 0.0,
+      "matched_entities": [],
+      "missed_entities": [
+        "Rp1.760.000",
+        "PPh 21",
+        "2,5%"
+      ]
+    },
+    "nusavoice_transcript": "Sprint planning tim kuningan BP Lektur Komputasi Cerdas menyetujui consuleregistrik cleanup senilai Rp1.760.000 dan potongan PPh 21 2,5% pada 11 November 2026.",
+    "nusavoice_scores": {
+      "norm_wer": 0.1923,
+      "norm_cer": 0.087,
+      "formatted_wer": 0.25,
+      "entity_itn_recall": 0.6667,
+      "matched_entities": [
+        "Rp1.760.000",
+        "2,5%"
+      ],
+      "missed_entities": [
+        "PPh 21"
+      ]
+    },
+    "onnx_transcript": "Sprint planning tim kuningan PT Lektur Komputasi Cerdas menyetujui consulir registry planning senilai Rp1.760.000 dan potongan PPh 21 2,5% pada 11 November 2026.",
+    "onnx_scores": {
+      "norm_wer": 0.1538,
+      "norm_cer": 0.0994,
+      "formatted_wer": 0.2083,
+      "entity_itn_recall": 0.6667
+    }
+  },
+  {
+    "id": "nv_tcjt_0030",
+    "split": "test_codeswitch_jaksel_tech",
+    "domain": "codeswitch_jaksel_tech",
+    "issuer": "PT Sinar Solusi Otomasi",
+    "item": "sandbox testing environment",
+    "speaker_id": 19,
+    "acoustic_profile": "room_ambient",
+    "audio_filename": "nv_tcjt_0030.wav",
+    "ground_truth": "Sprint planning tim Kuningan di PT Sinar Solusi Otomasi menyetujui sandbox testing environment senilai Rp6.860.000 dan potongan PPh 21 10% pada 18 Maret 2026.",
+    "target_entities": [
+      "Rp6.860.000",
+      "PPh 21",
+      "10%"
+    ],
+    "base_transcript": "Timpun dengan dipetensi nar solusi otomasi menituji. Seninai Rp 6.860.000 dan potongan Bepehat 21.0% pada Rp 18.000.000, Maret 2021.",
+    "base_scores": {
+      "norm_wer": 0.68,
+      "norm_cer": 0.4645,
+      "formatted_wer": 0.875,
+      "entity_itn_recall": 0.0,
+      "matched_entities": [],
+      "missed_entities": [
+        "Rp6.860.000",
+        "PPh 21",
+        "10%"
+      ]
+    },
+    "nusavoice_transcript": "Sprint planning tim kuningan BP Sinar Solution Otol Masi menyetujui sandbox testing environment senilai Rp6.860.000 dan potongan PPh 21 10% pada 18 Maret 2026.",
+    "nusavoice_scores": {
+      "norm_wer": 0.2,
+      "norm_cer": 0.0581,
+      "formatted_wer": 0.25,
+      "entity_itn_recall": 0.6667,
+      "matched_entities": [
+        "Rp6.860.000",
+        "10%"
+      ],
+      "missed_entities": [
+        "PPh 21"
+      ]
+    },
+    "onnx_transcript": "Sprint planning tim kuningan BP Sinar Solution Automasi menyetujui sandbox testing environment senilai Rp6.860.000 dan potongan PPh 21 10% pada 18 Maret 2026.",
+    "onnx_scores": {
+      "norm_wer": 0.16,
+      "norm_cer": 0.0581,
+      "formatted_wer": 0.2083,
+      "entity_itn_recall": 0.6667
+    }
+  },
+  {
+    "id": "nv_tcjt_0060",
+    "split": "test_codeswitch_jaksel_tech",
+    "domain": "codeswitch_jaksel_tech",
+    "issuer": "PT Vektor Komputasi Cerdas",
+    "item": "caching proxy tuning",
+    "speaker_id": 18,
+    "acoustic_profile": "room_ambient",
+    "audio_filename": "nv_tcjt_0060.wav",
+    "ground_truth": "Audit compliance OJK untuk caching proxy tuning milik PT Vektor Komputasi Cerdas mencatat settlement BI-FAST senilai Rp3.070.000 dengan NPWP tervalidasi.",
+    "target_entities": [
+      "OJK",
+      "BI-FAST",
+      "Rp3.070.000",
+      "NPWP"
+    ],
+    "base_transcript": "Kali-kalian, OJK untuk milipetikator komputasi cerdas mencatat, setelmen, milik, 8 juta 70.000 rupiah dengan angin kelopet terdali dari.",
+    "base_scores": {
+      "norm_wer": 0.8182,
+      "norm_cer": 0.5166,
+      "formatted_wer": 0.9,
+      "entity_itn_recall": 0.25,
+      "matched_entities": [
+        "OJK"
+      ],
+      "missed_entities": [
+        "BI-FAST",
+        "Rp3.070.000",
+        "NPWP"
+      ]
+    },
+    "nusavoice_transcript": "Audit compliance OJK untuk catching proxy tuning milik PT Ketor Komputasi Cerdas mencatat settlement BI-FAST senilai Rp3.070.000 dengan NPWP tervalidasi.",
+    "nusavoice_scores": {
+      "norm_wer": 0.0909,
+      "norm_cer": 0.0199,
+      "formatted_wer": 0.1,
+      "entity_itn_recall": 1.0,
+      "matched_entities": [
+        "OJK",
+        "BI-FAST",
+        "Rp3.070.000",
+        "NPWP"
+      ],
+      "missed_entities": []
+    },
+    "onnx_transcript": "Audit compliance OJK untuk catching proxy tuning milik PT Kekor Komputasi Cerdas mencatat settlement BI-FAST senilai Rp3.070.000 dengan NPWP tervalidasi.",
+    "onnx_scores": {
+      "norm_wer": 0.0909,
+      "norm_cer": 0.0199,
+      "formatted_wer": 0.1,
+      "entity_itn_recall": 1.0
+    }
+  },
+  {
+    "id": "nv_tcjt_0090",
+    "split": "test_codeswitch_jaksel_tech",
+    "domain": "codeswitch_jaksel_tech",
+    "issuer": "PT Sinar Solusi Otomasi",
+    "item": "release branch hotfix",
+    "speaker_id": 18,
+    "acoustic_profile": "room_ambient",
+    "audio_filename": "nv_tcjt_0090.wav",
+    "ground_truth": "Sprint planning tim Sudirman di PT Sinar Solusi Otomasi menyetujui release branch hotfix senilai Rp8.120.000 dan potongan PPh 21 5% pada 14 Mei 2026.",
+    "target_entities": [
+      "Rp8.120.000",
+      "PPh 21",
+      "5%"
+    ],
+    "base_transcript": "Tinsu dimanjip ikhlasinar solusi potong masinya terhihi, sembilai delapan juta 120 ribu rupiah dan potongan petihar 21,5% pada 14,000,000,000,000,000 enak.",
+    "base_scores": {
+      "norm_wer": 0.92,
+      "norm_cer": 0.6918,
+      "formatted_wer": 0.875,
+      "entity_itn_recall": 0.3333,
+      "matched_entities": [
+        "5%"
+      ],
+      "missed_entities": [
+        "Rp8.120.000",
+        "PPh 21"
+      ]
+    },
+    "nusavoice_transcript": "Sprint planning tim Surin Mandi PT Sinar Sosip Otomasi mencari release grant topics senilai Rp8.120.000 dan potongan PPh 21 5% pada 14 Mei 2026.",
+    "nusavoice_scores": {
+      "norm_wer": 0.24,
+      "norm_cer": 0.1438,
+      "formatted_wer": 0.25,
+      "entity_itn_recall": 0.6667,
+      "matched_entities": [
+        "Rp8.120.000",
+        "5%"
+      ],
+      "missed_entities": [
+        "PPh 21"
+      ]
+    },
+    "onnx_transcript": "Sprint planning tim Surin Mandi PT Sinar Sosisi Otomasi menyetujui release grant topics senilai Rp8.120.000 dan potongan PPh 21 5% pada 14 Mei 2026.",
+    "onnx_scores": {
+      "norm_wer": 0.2,
+      "norm_cer": 0.0959,
+      "formatted_wer": 0.2083,
+      "entity_itn_recall": 0.6667
+    }
+  },
+  {
+    "id": "nv_tntu_0000",
+    "split": "test_noisy_telephony_umkm",
+    "domain": "telephony_umkm",
+    "issuer": "Warung Nasi Padang Minang",
+    "item": "sepatu kulit kerja pria",
+    "speaker_id": 19,
+    "acoustic_profile": "telephony_noisy",
+    "audio_filename": "nv_tntu_0000.wav",
+    "ground_truth": "Pemilik Warung Nasi Padang Minang di Lamongan melampirkan KTP dan NPWP untuk pengajuan modal UMKM sebesar Rp1.780.000.",
+    "target_entities": [
+      "KTP",
+      "NPWP",
+      "UMKM",
+      "Rp1.780.000"
+    ],
+    "base_transcript": "pemilik warung nasi padang-milang dilamongan melampirkan katefen dan yang berusaha untuk pengajuan model UREM, kakan, sebesar 1,780,000 tiang.",
+    "base_scores": {
+      "norm_wer": 0.7222,
+      "norm_cer": 0.319,
+      "formatted_wer": 0.8824,
+      "entity_itn_recall": 0.0,
+      "matched_entities": [],
+      "missed_entities": [
+        "KTP",
+        "NPWP",
+        "UMKM",
+        "Rp1.780.000"
+      ]
+    },
+    "nusavoice_transcript": "Pemilik Warung Nasif Padang Minang di Lamongan melampirkan KTP dan NPWP untuk pengajuan modal UMKM sebesar Rp1.780.000.",
+    "nusavoice_scores": {
+      "norm_wer": 0.0556,
+      "norm_cer": 0.0086,
+      "formatted_wer": 0.0588,
+      "entity_itn_recall": 1.0,
+      "matched_entities": [
+        "KTP",
+        "NPWP",
+        "UMKM",
+        "Rp1.780.000"
+      ],
+      "missed_entities": []
+    },
+    "onnx_transcript": "Pemilik Warung Nasif Padang Minang di Lamongan melampirkan KTP dan NPWP untuk pengajuan modal UMKM sebesar Rp1.780.000.",
+    "onnx_scores": {
+      "norm_wer": 0.0556,
+      "norm_cer": 0.0086,
+      "formatted_wer": 0.0588,
+      "entity_itn_recall": 1.0
+    }
+  },
+  {
+    "id": "nv_tntu_0030",
+    "split": "test_noisy_telephony_umkm",
+    "domain": "telephony_umkm",
+    "issuer": "Apotek Keluarga Mulia",
+    "item": "sayur bayam hidroponik bersih",
+    "speaker_id": 19,
+    "acoustic_profile": "telephony_noisy",
+    "audio_filename": "nv_tntu_0030.wav",
+    "ground_truth": "Halo Apotek Keluarga Mulia, tagihan sayur bayam hidroponik bersih Rp1.070.000 ditambah ongkir Rp60.000 mohon transfer BI-FAST tanggal 22 Juni 2026.",
+    "target_entities": [
+      "Rp1.070.000",
+      "Rp60.000",
+      "BI-FAST"
+    ],
+    "base_transcript": "Halo apoket keluarga mulia tajihan, sayur bayang hidroponik bersih 1.070.000 rupiah ditambah unggir 60.000 rupiah mohon, transfer bintai, salal 22 Juli 2021.",
+    "base_scores": {
+      "norm_wer": 0.5652,
+      "norm_cer": 0.2569,
+      "formatted_wer": 0.75,
+      "entity_itn_recall": 0.0,
+      "matched_entities": [],
+      "missed_entities": [
+        "Rp1.070.000",
+        "Rp60.000",
+        "BI-FAST"
+      ]
+    },
+    "nusavoice_transcript": "Halo Apotek Keluarga Bulia, tagihan sayur bayang hidroponik bersi Rp1.070.000 ditambah ongkir Rp60.000 mohon transfer BI-FAST tanggal 22 Juni 2026.",
+    "nusavoice_scores": {
+      "norm_wer": 0.1304,
+      "norm_cer": 0.0278,
+      "formatted_wer": 0.15,
+      "entity_itn_recall": 1.0,
+      "matched_entities": [
+        "Rp1.070.000",
+        "Rp60.000",
+        "BI-FAST"
+      ],
+      "missed_entities": []
+    },
+    "onnx_transcript": "Halo Apotek Keluarga, mulia tagihan sayur bayang hidroponik bersih Rp1.070.000 ditambah ongkir Rp60.000 mohon transfer BI-FAST tanggal 22 Juni 2026.",
+    "onnx_scores": {
+      "norm_wer": 0.0435,
+      "norm_cer": 0.0139,
+      "formatted_wer": 0.15,
+      "entity_itn_recall": 1.0
+    }
+  },
+  {
+    "id": "nv_tntu_0060",
+    "split": "test_noisy_telephony_umkm",
+    "domain": "telephony_umkm",
+    "issuer": "Warung Nasi Padang Minang",
+    "item": "buku tulis sampul tebal",
+    "speaker_id": 16,
+    "acoustic_profile": "telephony_noisy",
+    "audio_filename": "nv_tntu_0060.wav",
+    "ground_truth": "Pesanan buku tulis sampul tebal dari Warung Nasi Padang Minang kawasan Lamongan totalnya Rp890.000 sudah dibayar lewat QRIS ya.",
+    "target_entities": [
+      "Rp890.000",
+      "QRIS"
+    ],
+    "base_transcript": "pesanan buku tulis kampun, sebang dari warung Naki padang minang kawasan lamengan totalnya di Rp890.000 sudah dibayar wewat curis.",
+    "base_scores": {
+      "norm_wer": 0.4,
+      "norm_cer": 0.127,
+      "formatted_wer": 0.6316,
+      "entity_itn_recall": 0.5,
+      "matched_entities": [
+        "Rp890.000"
+      ],
+      "missed_entities": [
+        "QRIS"
+      ]
+    },
+    "nusavoice_transcript": "Pesanan bubuk turis kampung sebang dari Warung Nasi Padang Minang kawasan Lamangan totalnya Rp890.000 sudah dibayar lewat QRIS ya.",
+    "nusavoice_scores": {
+      "norm_wer": 0.25,
+      "norm_cer": 0.0794,
+      "formatted_wer": 0.2632,
+      "entity_itn_recall": 1.0,
+      "matched_entities": [
+        "Rp890.000",
+        "QRIS"
+      ],
+      "missed_entities": []
+    },
+    "onnx_transcript": "Pesanan buku turis kampung sebang dari Warung Nasi Padang Minang kawasan Lamangan totalnya Rp890.000 sudah dibayar lewat QRIS ya.",
+    "onnx_scores": {
+      "norm_wer": 0.2,
+      "norm_cer": 0.0635,
+      "formatted_wer": 0.2105,
+      "entity_itn_recall": 1.0
+    }
+  },
+  {
+    "id": "nv_tntu_0090",
+    "split": "test_noisy_telephony_umkm",
+    "domain": "telephony_umkm",
+    "issuer": "Apotek Keluarga Mulia",
+    "item": "jamu kunyit asam botolan",
+    "speaker_id": 18,
+    "acoustic_profile": "telephony_noisy",
+    "audio_filename": "nv_tntu_0090.wav",
+    "ground_truth": "Pemilik Apotek Keluarga Mulia di Cibaduyut melampirkan KTP dan NPWP untuk pengajuan modal UMKM sebesar Rp1.525.000.",
+    "target_entities": [
+      "KTP",
+      "NPWP",
+      "UMKM",
+      "Rp1.525.000"
+    ],
+    "base_transcript": "apothek keluarga mulia di kiba-julit melampikan KTP dan Enterwapet untuk pengajuan model Udangkakan sebetar 1.525.000 pias.",
+    "base_scores": {
+      "norm_wer": 0.6471,
+      "norm_cer": 0.354,
+      "formatted_wer": 0.75,
+      "entity_itn_recall": 0.25,
+      "matched_entities": [
+        "KTP"
+      ],
+      "missed_entities": [
+        "NPWP",
+        "UMKM",
+        "Rp1.525.000"
+      ]
+    },
+    "nusavoice_transcript": "Pemilik Apotek Keluarga Melia di Kiba Jumlah melampirkan KTP dan NPWP untuk pengajuan modal UMKM sebesar Rp1.525.000.",
+    "nusavoice_scores": {
+      "norm_wer": 0.1765,
+      "norm_cer": 0.0708,
+      "formatted_wer": 0.1875,
+      "entity_itn_recall": 1.0,
+      "matched_entities": [
+        "KTP",
+        "NPWP",
+        "UMKM",
+        "Rp1.525.000"
+      ],
+      "missed_entities": []
+    },
+    "onnx_transcript": "Pemilik Apotek Keluarga Melia di Kiba Jumlis melampirkan KTP dan NPWP untuk pengajuan modal UMKM sebesar Rp1.525.000.",
+    "onnx_scores": {
+      "norm_wer": 0.1765,
+      "norm_cer": 0.0708,
+      "formatted_wer": 0.1875,
+      "entity_itn_recall": 1.0
+    }
+  }
+]

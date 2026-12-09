@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nusavoice"
+version = "1.0.0"
+description = "Indonesian Multi-Speaker ASR, Code-Switch & Currency/Tax ITN Benchmark + Whisper-Small ONNX WASM"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [
+    { name = "Ridlo Abelian", email = "4745505+ridloabelian@users.noreply.github.com" },
+]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

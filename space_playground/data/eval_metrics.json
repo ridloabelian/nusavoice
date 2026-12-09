@@ -1,0 +1,280 @@
+{
+  "model_id": "ridloabelian/nusavoice-whisper-small-onnx",
+  "base_model": "openai/whisper-small",
+  "dataset": "ridloabelian/nusavoice-bench",
+  "hardware": {
+    "gpu": "Tesla T4",
+    "cc": "7.5",
+    "vram_gb": 14.56,
+    "dtype": "torch.float16"
+  },
+  "training": {
+    "train_domain_samples": 1300,
+    "train_fleurs_anchor_samples": 300,
+    "total_train_samples": 1600,
+    "val_samples": 150,
+    "epochs": 2,
+    "optimizer_steps": 200,
+    "lr": 3e-05,
+    "val_loss": 0.2973,
+    "epoch_val_losses": [
+      {
+        "epoch": 1,
+        "val_loss": 0.3168
+      },
+      {
+        "epoch": 2,
+        "val_loss": 0.2973
+      }
+    ],
+    "train_seconds": 414.4
+  },
+  "eval_seconds": {
+    "base": 76.1,
+    "finetuned": 69.6
+  },
+  "base": {
+    "overall": {
+      "count": 560,
+      "norm_wer": 0.5398,
+      "norm_cer": 0.2962,
+      "formatted_wer": 0.6471,
+      "entity_itn_recall": 0.0754
+    },
+    "overall_domain": {
+      "count": 360,
+      "norm_wer": 0.7091,
+      "norm_cer": 0.4191,
+      "formatted_wer": 0.8327,
+      "entity_itn_recall": 0.0754
+    },
+    "per_split": {
+      "test_clean_financial_gov": {
+        "count": 120,
+        "norm_wer": 0.6556,
+        "norm_cer": 0.349,
+        "formatted_wer": 0.7797,
+        "entity_itn_recall": 0.0938
+      },
+      "test_codeswitch_jaksel_tech": {
+        "count": 120,
+        "norm_wer": 0.7728,
+        "norm_cer": 0.5816,
+        "formatted_wer": 0.8833,
+        "entity_itn_recall": 0.0864
+      },
+      "test_noisy_telephony_umkm": {
+        "count": 120,
+        "norm_wer": 0.7034,
+        "norm_cer": 0.3201,
+        "formatted_wer": 0.8397,
+        "entity_itn_recall": 0.0431
+      },
+      "test_real_human_fleurs": {
+        "count": 200,
+        "norm_wer": 0.1723,
+        "norm_cer": 0.0462,
+        "formatted_wer": 0.2648,
+        "entity_itn_recall": null
+      }
+    }
+  },
+  "finetuned": {
+    "overall": {
+      "count": 560,
+      "norm_wer": 0.1741,
+      "norm_cer": 0.0595,
+      "formatted_wer": 0.2099,
+      "entity_itn_recall": 0.9165
+    },
+    "overall_domain": {
+      "count": 360,
+      "norm_wer": 0.1683,
+      "norm_cer": 0.0635,
+      "formatted_wer": 0.1907,
+      "entity_itn_recall": 0.9165
+    },
+    "per_split": {
+      "test_clean_financial_gov": {
+        "count": 120,
+        "norm_wer": 0.1429,
+        "norm_cer": 0.0376,
+        "formatted_wer": 0.1674,
+        "entity_itn_recall": 0.8542
+      },
+      "test_codeswitch_jaksel_tech": {
+        "count": 120,
+        "norm_wer": 0.1576,
+        "norm_cer": 0.0801,
+        "formatted_wer": 0.171,
+        "entity_itn_recall": 0.9164
+      },
+      "test_noisy_telephony_umkm": {
+        "count": 120,
+        "norm_wer": 0.21,
+        "norm_cer": 0.0766,
+        "formatted_wer": 0.2396,
+        "entity_itn_recall": 0.9924
+      },
+      "test_real_human_fleurs": {
+        "count": 200,
+        "norm_wer": 0.1868,
+        "norm_cer": 0.0516,
+        "formatted_wer": 0.2493,
+        "entity_itn_recall": null
+      }
+    }
+  },
+  "onnx_parity": {
+    "stft_max_abs_diff": 2.0682811737060547e-05,
+    "fp32_encoder_max_diff": 0.000827789306640625,
+    "fp32_decoder_max_diff": 2.6702880859375e-05,
+    "encoder_quint8_mb": 93.5,
+    "decoder_quint8_mb": 300.23,
+    "probe_count": 60,
+    "exact_string_agreement_vs_pytorch": 0.25,
+    "pytorch_probe": {
+      "overall": {
+        "count": 60,
+        "norm_wer": 0.1634,
+        "norm_cer": 0.0508,
+        "formatted_wer": 0.1986,
+        "entity_itn_recall": 0.9338
+      },
+      "overall_domain": {
+        "count": 45,
+        "norm_wer": 0.1609,
+        "norm_cer": 0.0523,
+        "formatted_wer": 0.1861,
+        "entity_itn_recall": 0.9338
+      },
+      "per_split": {
+        "test_clean_financial_gov": {
+          "count": 15,
+          "norm_wer": 0.1403,
+          "norm_cer": 0.036,
+          "formatted_wer": 0.174,
+          "entity_itn_recall": 0.8966
+        },
+        "test_codeswitch_jaksel_tech": {
+          "count": 15,
+          "norm_wer": 0.1379,
+          "norm_cer": 0.0546,
+          "formatted_wer": 0.1524,
+          "entity_itn_recall": 0.9149
+        },
+        "test_noisy_telephony_umkm": {
+          "count": 15,
+          "norm_wer": 0.2122,
+          "norm_cer": 0.0708,
+          "formatted_wer": 0.2396,
+          "entity_itn_recall": 1.0
+        },
+        "test_real_human_fleurs": {
+          "count": 15,
+          "norm_wer": 0.1723,
+          "norm_cer": 0.0455,
+          "formatted_wer": 0.2413,
+          "entity_itn_recall": null
+        }
+      }
+    },
+    "onnx_quint8_probe": {
+      "overall": {
+        "count": 60,
+        "norm_wer": 0.1597,
+        "norm_cer": 0.0517,
+        "formatted_wer": 0.1954,
+        "entity_itn_recall": 0.9338
+      },
+      "overall_domain": {
+        "count": 45,
+        "norm_wer": 0.1494,
+        "norm_cer": 0.051,
+        "formatted_wer": 0.1779,
+        "entity_itn_recall": 0.9338
+      },
+      "per_split": {
+        "test_clean_financial_gov": {
+          "count": 15,
+          "norm_wer": 0.1351,
+          "norm_cer": 0.0329,
+          "formatted_wer": 0.1713,
+          "entity_itn_recall": 0.8966
+        },
+        "test_codeswitch_jaksel_tech": {
+          "count": 15,
+          "norm_wer": 0.1322,
+          "norm_cer": 0.0559,
+          "formatted_wer": 0.1494,
+          "entity_itn_recall": 0.9149
+        },
+        "test_noisy_telephony_umkm": {
+          "count": 15,
+          "norm_wer": 0.1865,
+          "norm_cer": 0.0688,
+          "formatted_wer": 0.2188,
+          "entity_itn_recall": 1.0
+        },
+        "test_real_human_fleurs": {
+          "count": 15,
+          "norm_wer": 0.1959,
+          "norm_cer": 0.0541,
+          "formatted_wer": 0.2552,
+          "entity_itn_recall": null
+        }
+      }
+    }
+  },
+  "onnx_checksums": {
+    "voice_config.json": "23cbc78cb90b94233f73b1f9678271dbcf6f0613a0c5a877f5ed558595113ddb",
+    "onnx/encoder_model_quantized.onnx": "76964fe5143b43660470c9ec3c5416906bb5ed20c5d8e44a818e0e431eda6fce",
+    "onnx/decoder_model_quantized.onnx": "f8bd17bdfe2582059bdc8064160ac8fe43c32e5a2e69651452bfd62710f790b3"
+  },
+  "dataset_audit": {
+    "total_samples": 1810,
+    "split_counts": {
+      "train": 1300,
+      "validation": 150,
+      "test_clean_financial_gov": 120,
+      "test_codeswitch_jaksel_tech": 120,
+      "test_noisy_telephony_umkm": 120
+    },
+    "unique_issuers_per_split": {
+      "train": 36,
+      "validation": 12,
+      "test_clean_financial_gov": 12,
+      "test_codeswitch_jaksel_tech": 12,
+      "test_noisy_telephony_umkm": 12
+    },
+    "unique_items_per_split": {
+      "train": 36,
+      "validation": 12,
+      "test_clean_financial_gov": 12,
+      "test_codeswitch_jaksel_tech": 12,
+      "test_noisy_telephony_umkm": 12
+    },
+    "cross_split_issuer_overlap_count": 0,
+    "cross_split_item_overlap_count": 0,
+    "cross_split_transcript_overlap_count": 0,
+    "train_test_speaker_overlap_count": 0,
+    "expected_split_totals": {
+      "train": 1300,
+      "validation": 150,
+      "test_clean_financial_gov": 120,
+      "test_codeswitch_jaksel_tech": 120,
+      "test_noisy_telephony_umkm": 120
+    },
+    "showcase_count": 12,
+    "synthetic_pii_only": true,
+    "base_seed": 20261209,
+    "audio_stats": {
+      "sample_rate": 16000,
+      "total_clips": 1810,
+      "total_hours": 7.634,
+      "min_duration_sec": 8.646,
+      "mean_duration_sec": 15.184,
+      "max_duration_sec": 22.597
+    }
+  }
+}

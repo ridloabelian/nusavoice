@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NusaVoice v1.0 — Indonesian Whisper ONNX WASM ASR &amp; ITN Playground</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="badges">
+        <span class="badge">NusaVoice v1.0</span>
+        <span class="badge">Whisper-Small QUInt8 ONNX</span>
+        <span class="badge">100% Browser WASM</span>
+        <span class="badge">SHA-256 Verified</span>
+      </div>
+      <h1>NusaVoice v1.0 — Transkripsi Bahasa Indonesia, Code-Switch Jaksel &amp; ITN Keuangan</h1>
+      <p>
+        Ubah ucapan Indonesia, campuran ID-EN (<em>Jaksel tech</em>), serta rekaman telepon UMKM menjadi teks berformat baku (<code>Rp250.000</code>, <code>QRIS</code>, <code>PPN</code>, <code>PPh 21</code>, <code>NPWP</code>, <code>BPJS</code>, <code>SKRD</code>, <code>OJK</code>) langsung di browser Anda melalui ONNX Runtime Web tanpa mengirim audio ke server.
+      </p>
+      <div class="links">
+        <a href="https://huggingface.co/ridloabelian/nusavoice-whisper-small-onnx" target="_blank" rel="noopener">🎙️ Model ONNX</a>
+        <a href="https://huggingface.co/datasets/ridloabelian/nusavoice-bench" target="_blank" rel="noopener">📊 Dataset nusavoice-bench</a>
+        <a href="https://github.com/ridloabelian/nusavoice" target="_blank" rel="noopener">📦 GitHub NusaVoice</a>
+        <a href="https://huggingface.co/spaces/ridloabelian/nusastack-playground" target="_blank" rel="noopener">🛡️ NusaStack Unified WASM</a>
+        <a href="https://huggingface.co/spaces/ridloabelian/ecosystem-hub" target="_blank" rel="noopener">🌐 Ecosystem Hub</a>
+      </div>
+    </header>
+
+    <div class="status-bar">
+      <div class="status-pill">
+        <span id="status-dot" class="dot"></span>
+        <span id="status-text">Memuat konfigurasi &amp; model ONNX WebAssembly...</span>
+      </div>
+      <div id="sha-badge" class="small-note mono">SHA-256: menunggu verifikasi</div>
+    </div>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Studio Audio Browser WASM (16kHz STFT + ONNX Greedy Decode)</h2>
+        <span id="audio-info" class="small-note mono">Belum ada audio aktif</span>
+      </div>
+
+      <div class="controls-grid">
+        <div class="control-group">
+          <label>1. Rekam dari Mikrofon</label>
+          <div class="btn-row">
+            <button id="record-btn" type="button" class="btn-secondary">Mulai Rekam</button>
+            <button id="stop-record-btn" type="button" class="btn-danger" disabled>Stop</button>
+            <span id="record-timer" class="small-note mono">00:00</span>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label for="audio-upload">2. Unggah Berkas Audio (.wav / .mp3 / .ogg)</label>
+          <input id="audio-upload" type="file" accept="audio/*,.wav,.mp3,.ogg,.webm,.m4a" />
+        </div>
+
+        <div class="control-group action-end">
+          <button id="transcribe-btn" type="button" class="btn-primary" disabled>Transkrip via ONNX WASM</button>
+        </div>
+      </div>
+
+      <div class="player-row">
+        <audio id="audio-player" controls preload="metadata"></audio>
+      </div>
+
+      <div class="wasm-result-box">
+        <div class="result-head">
+          <strong>Hasil Inferensi Browser WASM (NusaVoice QUInt8 ONNX)</strong>
+          <span id="wasm-meta" class="small-note mono">Siap setelah model selesai dimuat</span>
+        </div>
+        <div id="wasm-transcript" class="transcript-box muted-text">Pilih klip showcase di bawah, rekam suara, atau unggah berkas WAV lalu tekan Transkrip via ONNX WASM.</div>
+        <div id="wasm-entities" class="entity-row"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>12 Klip Showcase Uji Unseen (Base Whisper-Small vs Fine-Tuned NusaVoice)</h2>
+      <div id="split-filter" class="pill-strip"></div>
+      <div id="sample-pills" class="pill-strip"></div>
+      <div id="sample-meta" class="sample-meta mono"></div>
+
+      <div class="compare-grid">
+        <div class="col-box">
+          <h3><span>Ground Truth</span><span class="tag ok">CLEAN-ROOM</span></h3>
+          <div id="gt-entities" class="score-row"></div>
+          <div id="gt-text" class="transcript-box"></div>
+        </div>
+        <div class="col-box">
+          <h3><span>Untuned Base (whisper-small)</span></h3>
+          <div id="base-badges" class="score-row"></div>
+          <div id="base-text" class="transcript-box"></div>
+          <div id="base-entities" class="entity-row"></div>
+        </div>
+        <div class="col-box">
+          <h3><span>Fine-Tuned NusaVoice v1.0</span></h3>
+          <div id="ft-badges" class="score-row"></div>
+          <div id="ft-text" class="transcript-box"></div>
+          <div id="ft-entities" class="entity-row"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Benchmark Keseluruhan (4 Unseen Test Suites · 560 Klip)</h2>
+      <div class="table-wrap">
+        <table class="metrics">
+          <thead>
+            <tr>
+              <th>Metrik Evaluasi</th>
+              <th>Untuned <code>openai/whisper-small</code></th>
+              <th>Fine-Tuned <code>NusaVoice v1.0</code></th>
+              <th>Delta</th>
+            </tr>
+          </thead>
+          <tbody id="bench-overall-table"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Rincian Per Test Suite (Domain + Real Human FLEURS)</h2>
+      <div class="table-wrap">
+        <table class="metrics">
+          <thead>
+            <tr>
+              <th>Test Suite</th>
+              <th>Klip</th>
+              <th>Base Norm WER</th>
+              <th>NusaVoice Norm WER</th>
+              <th>Base Fmt WER</th>
+              <th>NusaVoice Fmt WER</th>
+              <th>Base ITN Recall</th>
+              <th>NusaVoice ITN Recall</th>
+            </tr>
+          </thead>
+          <tbody id="bench-split-table"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Paritas PyTorch vs QUInt8 ONNX (60-Clip Probe &amp; STFT Audit)</h2>
+      <div class="table-wrap">
+        <table class="metrics">
+          <thead>
+            <tr>
+              <th>Kuartet Audit</th>
+              <th>Nilai Terukur</th>
+            </tr>
+          </thead>
+          <tbody id="bench-onnx-table"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
