@@ -86,7 +86,11 @@ def score_entity_itn(
         ent = " ".join(unicodedata.normalize("NFKC", raw_ent).split())
         if not ent:
             continue
-        pat = r"(?<![A-Za-z0-9])" + re.sub(r"\s+", r"\\s+", re.escape(ent)) + r"(?![A-Za-z0-9])"
+        pat = (
+            r"(?<![A-Za-z0-9])"
+            + r"\s+".join(re.escape(part) for part in ent.split())
+            + r"(?![A-Za-z0-9])"
+        )
         if re.search(pat, cleaned_hyp):
             matched.append(ent)
         else:

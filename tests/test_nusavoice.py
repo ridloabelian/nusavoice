@@ -78,7 +78,10 @@ def test_indonesian_number_verbalization_and_currency() -> None:
     assert nusavoice.int_to_id_words(11) == "sebelas"
     assert nusavoice.int_to_id_words(115) == "seratus lima belas"
     assert nusavoice.int_to_id_words(1_250_000) == "satu juta dua ratus lima puluh ribu"
-    assert nusavoice.format_idr(1_250_000) == "Rp 1.250.000"
+    assert nusavoice.format_idr(1_250_000) == (
+        "Rp1.250.000",
+        "satu juta dua ratus lima puluh ribu rupiah",
+    )
     with pytest.raises(ValueError):
         nusavoice.int_to_id_words(-1)
     with pytest.raises(ValueError):
@@ -93,6 +96,14 @@ def test_generate_all_samples_zero_leakage() -> None:
     assert audit["cross_split_item_overlap_count"] == 0
     assert audit["cross_split_transcript_overlap_count"] == 0
     assert audit["train_test_speaker_overlap_count"] == 0
+
+    # Verify self-match ITN recall is 100% including multi-word entities like "PPh 21" / "PPh 23"
+    pph_rows = [r for r in splits["train"] if any(" " in e for e in r["target_entities"])]
+    assert pph_rows
+    for row in pph_rows[:10]:
+        sc = nusavoice.score_sample(row["transcript"], row["transcript"], row["target_entities"])
+        assert sc["entity_itn_recall"] == 1.0
+        assert sc["missed_entities"] == []
 
 
 def test_audio_dsp_roundtrip_and_whisper_log_mel() -> None:
