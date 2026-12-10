@@ -46,5 +46,15 @@ Dilatih di Google Colab Tesla T4 (`2` epoch, `200` step, `lr=3e-5`, waktu traini
 - `space_playground/` — Aplikasi statis 100% WebAssembly ONNX playground (`index.html`, `app.js`, 12 sampel `.wav`)
 - `logs/nusavoice_training.ipynb` — Notebook rekaman log & metrik training Google Colab T4
 
-## Lisensi
+## Uji Lokal & Pemaketan
+
+```bash
+pip install -e ".[dev]"
+python -m compileall -q src scripts tests
+pytest -v
+```
+
+## Lisensi & Ekosistem Terkait
 **MIT License** — Seluruh kode, bobot ONNX `NusaVoice v1.0`, dan dataset `nusavoice-bench`.
+
+- **Unified SDK & Pipeline:** [github.com/ridloabelian/nusastack](https://github.com/ridloabelian/nusastack) · [github.com/ridloabelian/nusastack-starter-kit](https://github.com/ridloabelian/nusastack-starter-kit)

@@ -1,20 +1,43 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "nusavoice"
 version = "1.0.0"
 description = "Indonesian Multi-Speaker ASR, Code-Switch & Currency/Tax ITN Benchmark + Whisper-Small ONNX WASM"
+readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"
 authors = [
     { name = "Ridlo Abelian", email = "4745505+ridloabelian@users.noreply.github.com" },
 ]
+keywords = ["indonesian-asr", "whisper", "onnx", "itn", "codeswitch", "nusastack", "speech-recognition"]
 dependencies = [
     "numpy>=1.24",
-    "scipy>=1.10",
 ]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+onnx = [
+    "onnxruntime>=1.18",
+    "huggingface-hub>=0.24",
+]
+train = [
+    "torch>=2.3",
+    "transformers>=4.45",
+    "datasets>=2.18",
+]
+
+[project.urls]
+Homepage = "https://github.com/ridloabelian/nusavoice"
+Repository = "https://github.com/ridloabelian/nusavoice"
+Issues = "https://github.com/ridloabelian/nusavoice/issues"
+Dataset = "https://huggingface.co/datasets/ridloabelian/nusavoice-bench"
+Model = "https://huggingface.co/ridloabelian/nusavoice-whisper-small-onnx"
+Playground = "https://huggingface.co/spaces/ridloabelian/nusavoice-playground"
 
 [tool.setuptools.packages.find]
 where = ["src"]
